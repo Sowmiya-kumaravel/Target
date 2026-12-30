@@ -29,7 +29,7 @@ To run the production build locally, use `npm run build && npm start`, then open
 
 The hosted site is https://targets-2027.vercel.app. It runs the same Express API as a Vercel function (`api/index.js`) and stores data in the Neon project `targets-2027` (Singapore).
 
-- **Password:** When `APP_PASSWORD` is set, the site asks for it and keeps you signed in for 30 days. Without it (local use), the API only answers on `localhost`. The password is kept in the gitignored `.env.deploy` file.
+- **Private access link:** Open the URL in the gitignored `.env.access-link` file on a new browser, or when your 30-day session expires. There is no login screen. Treat the full link like a password; only bookmark the plain site URL. Rotating `APP_PASSWORD` invalidates the link and existing sessions. Local use does not require a link; without `APP_PASSWORD`, the API only answers on `localhost`.
 - **Environment variables on Vercel (Production):** `DATABASE_URL` (the Neon *pooled* connection string) and `APP_PASSWORD`.
 - **Deploy changes:** `npx vercel deploy --prod --scope sk-9e44`.
 - **Schema changes:** run `DATABASE_URL="<Neon direct connection string>" npm run db:setup` before deploying.

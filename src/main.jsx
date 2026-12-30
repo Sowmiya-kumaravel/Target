@@ -53,36 +53,6 @@ async function fitUpload(file) {
   return file;
 }
 
-function SignIn({ onSignedIn }) {
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
-  const [busy, setBusy] = useState(false);
-  return (
-    <section className="sign-in">
-      <span className="brand-mark" aria-hidden="true">◈</span>
-      <h1>Targets 2027</h1>
-      <p className="muted">Enter your password to open your goals.</p>
-      <form onSubmit={async (event) => {
-        event.preventDefault();
-        setBusy(true);
-        setError('');
-        try {
-          await request('', { password }, undefined, '/api/session');
-          onSignedIn();
-        } catch (failure) {
-          setError(failure.message);
-          setBusy(false);
-        }
-      }}>
-        <input type="password" aria-label="Password" autoComplete="current-password" required autoFocus
-          placeholder="Password" value={password} onChange={(event) => setPassword(event.target.value)} />
-        <button disabled={busy}>{busy ? 'Checking…' : 'Sign in'}</button>
-      </form>
-      {error && <p className="notice error" role="alert">{error}</p>}
-    </section>
-  );
-}
-
 function Counter({ label, count, total, tone }) {
   return (
     <article className={`counter ${tone}`}>
@@ -164,6 +134,7 @@ function Home({ goals, today, openTracker }) {
     <>
       <section className="hero">
         <div>
+          <p className="welcome-tag">Welcome, Sowmiya</p>
           <p className="eyebrow">THE 24 PROJECT · 2027</p>
           <h1><span className="hero-title">24 goals.</span><br /><em>One year.</em></h1>
           <p>One step at a time, all the way to December 31.</p>
@@ -451,29 +422,34 @@ function App() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState(null);
   const [expanded, setExpanded] = useState(null);
-  const [signedOut, setSignedOut] = useState(false);
 
   async function load() {
     setMessage(null);
+    const accessLink = window.location.hash.startsWith('#access=');
     try {
+      if (accessLink) {
+        const password = new URLSearchParams(window.location.hash.slice(1)).get('access');
+        // Remove the link credential from the address bar before making any requests.
+        window.history.replaceState(window.history.state, '', '#home');
+        setPage('home');
+        setSnapshot(null);
+        setExpanded(null);
+        await request('', { password }, undefined, '/api/session');
+      }
       setSnapshot(await request(''));
-      setSignedOut(false);
     } catch (error) {
-      if (error.status === 401) setSignedOut(true);
-      else setMessage({ error: true, text: error.message });
+      setMessage({ error: true, text: error.status === 401
+        ? accessLink ? 'This private link is no longer valid. Open your current private link.' : 'Open your private access link to view your goals.'
+        : error.message, retry: error.status !== 401 });
     }
-  }
-
-  async function signOut() {
-    await request('/logout', {}, undefined, '/api/session').catch(() => {});
-    setSnapshot(null);
-    setExpanded(null);
-    setSignedOut(true);
   }
 
   useEffect(() => {
     load();
-    const handleHash = () => setPage(currentPage());
+    const handleHash = () => {
+      if (window.location.hash.startsWith('#access=')) load();
+      else setPage(currentPage());
+    };
     window.addEventListener('hashchange', handleHash);
     return () => window.removeEventListener('hashchange', handleHash);
   }, []);
@@ -499,7 +475,7 @@ function App() {
       if (error.status === 401) {
         setSnapshot(null);
         setExpanded(null);
-        setSignedOut(true);
+        setMessage({ error: true, text: 'Your changes were not saved. Reopen your private access link and try again.' });
       } else setMessage({ error: true, text: error.message });
     } finally { setBusy(false); }
   }
@@ -511,8 +487,6 @@ function App() {
     window.location.hash = 'tracker';
   }
 
-  if (signedOut) return <main className="shell"><SignIn onSignedIn={load} /></main>;
-
   return (
     <>
       <header className="shell header">
@@ -521,13 +495,12 @@ function App() {
           {Object.entries(pages).map(([id, label]) => (
             <a key={id} href={`#${id}`} aria-current={page === id ? 'page' : undefined}>{label}</a>
           ))}
-          {snapshot?.auth && <button className="nav-button" onClick={signOut}>Sign out</button>}
         </nav>
       </header>
       <main className="shell">
         {message && <div className={`notice feedback ${message.error ? 'error' : ''}`} role={message.error ? 'alert' : 'status'}>
           {message.text}
-          {message.error && !snapshot && <button className="secondary" onClick={load}>Try again</button>}
+          {message.retry && !snapshot && <button className="secondary" onClick={load}>Try again</button>}
         </div>}
         {!snapshot && !message && <p role="status">Loading your goals…</p>}
         {snapshot && page === 'home' && <Home {...snapshot} openTracker={openTracker} />}

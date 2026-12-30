@@ -51,12 +51,6 @@ main > h1 + p { margin-top: .9rem; }
 nav { display: flex; gap: .3rem; }
 nav a { color: var(--muted); font-weight: 650; text-decoration: none; padding: .5rem .85rem; border-radius: 8px; }
 nav a[aria-current], nav a:hover { background: #303037; color: #f3f2f6; }
-.nav-button { padding: .5rem .85rem; border: 0; border-radius: 8px; background: none; color: var(--muted); font-weight: 650; }
-.nav-button:hover { background: #303037; color: #f3f2f6; }
-.sign-in { display: grid; justify-items: center; gap: .9rem; max-width: 380px; margin: 14vh auto 0; text-align: center; }
-.sign-in .brand-mark { color: var(--gold); font-size: 2.6rem; }
-.sign-in h1 { font-size: 2.4rem; }
-.sign-in form { display: grid; gap: .65rem; width: 100%; }
 .eyebrow { color: var(--muted); font-size: .74rem; letter-spacing: .16em; font-weight: 800; margin-bottom: .65rem; }
 
 .hero {
@@ -71,6 +65,17 @@ nav a[aria-current], nav a:hover { background: #303037; color: #f3f2f6; }
     radial-gradient(ellipse at 12% 0%, #ffbf6630, transparent 56%),
     radial-gradient(ellipse at 100% 0%, #ff8e8d1c, transparent 58%),
     #1b1b20;
+}
+.welcome-tag {
+  display: inline-block;
+  margin-bottom: .85rem;
+  padding: .35rem .7rem;
+  border: 1px solid #ffbf6655;
+  border-radius: 999px;
+  background: #ffbf661a;
+  color: #ffdcaa;
+  font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+  font-weight: 800;
 }
 .hero-title { text-shadow: 0 0 24px #ffbf6655; }
 .hero h1 em { font-style: normal; color: var(--muted); }
