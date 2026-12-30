@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="340" viewBox="0 0 640 340">
+  <defs>
+    <radialGradient id="stage" cx="50%" cy="74%" r="67%">
+      <stop stop-color="#552d26"/>
+      <stop offset=".58" stop-color="#27181a"/>
+      <stop offset="1" stop-color="#120f12"/>
+    </radialGradient>
+    <linearGradient id="gold" x2="0" y2="100%">
+      <stop stop-color="#fff3ba"/>
+      <stop offset=".24" stop-color="#e6ad48"/>
+      <stop offset=".54" stop-color="#a66720"/>
+      <stop offset=".79" stop-color="#f7c467"/>
+      <stop offset="1" stop-color="#bd7d2c"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="0" y2="100%">
+      <stop stop-color="#e19866" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#e19866" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#0b0809" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#0b0809" stop-opacity="0"/>
+    </radialGradient>
+    <g id="link" fill="none">
+      <rect x="-24" y="-10" width="48" height="20" rx="10" stroke="#432313" stroke-width="8"/>
+      <rect x="-24" y="-10" width="48" height="20" rx="10" stroke="url(#gold)" stroke-width="5"/>
+      <path d="M-14-10H14" stroke="#fff2bb" stroke-opacity=".62" stroke-linecap="round"/>
+    </g>
+    <g id="connector" fill="none">
+      <rect x="-22" y="-5" width="44" height="10" rx="5" stroke="#432313" stroke-width="8"/>
+      <rect x="-22" y="-5" width="44" height="10" rx="5" stroke="url(#gold)" stroke-width="5"/>
+    </g>
+  </defs>
+  <path fill="url(#stage)" d="M0 0h640v340H0z"/>
+  <path d="M24 226C151 16 489 16 616 226" fill="none" stroke="url(#rim)" stroke-width="2"/>
+  <ellipse cx="320" cy="275" rx="230" ry="38" fill="url(#shadow)"/>
+  <path d="M105 245v16c0 20 96 36 215 36s215-16 215-36v-16" fill="#21131a" stroke="#7d4940"/>
+  <ellipse cx="320" cy="245" rx="215" ry="36" fill="#482c2a" stroke="#a36552"/>
+  <ellipse cx="320" cy="248" rx="206" ry="31" fill="url(#shadow)"/>
+  <use href="#link" transform="translate(320 72)"/>
+  <use href="#connector" transform="translate(368 75) rotate(7)"/>
+  <use href="#link" transform="translate(413 84) rotate(14)"/>
+  <use href="#connector" transform="translate(451 98) rotate(23)"/>
+  <use href="#link" transform="translate(480 116) rotate(38)"/>
+  <use href="#connector" transform="translate(499 136) rotate(61)"/>
+  <use href="#link" transform="translate(505 158) rotate(90)"/>
+  <use href="#connector" transform="translate(499 180) rotate(-61)"/>
+  <use href="#link" transform="translate(480 201) rotate(-38)"/>
+  <use href="#connector" transform="translate(451 219) rotate(-23)"/>
+  <use href="#link" transform="translate(413 232) rotate(-14)"/>
+  <use href="#connector" transform="translate(368 241) rotate(-7)"/>
+  <use href="#link" transform="translate(320 244)"/>
+  <use href="#connector" transform="translate(272 241) rotate(7)"/>
+  <use href="#link" transform="translate(227 232) rotate(14)"/>
+  <use href="#connector" transform="translate(189 219) rotate(23)"/>
+  <use href="#link" transform="translate(160 201) rotate(38)"/>
+  <use href="#connector" transform="translate(141 180) rotate(61)"/>
+  <use href="#link" transform="translate(135 158) rotate(90)"/>
+  <use href="#connector" transform="translate(141 136) rotate(-61)"/>
+  <use href="#link" transform="translate(160 116) rotate(-38)"/>
+  <use href="#connector" transform="translate(189 98) rotate(-23)"/>
+  <use href="#link" transform="translate(227 84) rotate(-14)"/>
+  <use href="#connector" transform="translate(272 75) rotate(-7)"/>
+  <g fill="#fff1ba">
+    <path d="M478 83l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>
+    <path d="M165 218l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+  </g>
+</svg>
